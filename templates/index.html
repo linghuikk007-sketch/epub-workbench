@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EPUB Workbench</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Local EPUB extraction for AI workflows</p>
+        <h1>EPUB Workbench</h1>
+        <p class="lede">
+          Upload an EPUB, keep chapter order intact, and export the full text as Markdown, TXT, or JSON.
+        </p>
+      </section>
+
+      <section class="card controls">
+        <form id="upload-form">
+          <label class="file-picker" for="file-input">
+            <span>Select EPUB</span>
+            <input id="file-input" name="file" type="file" accept=".epub,application/epub+zip" required>
+          </label>
+          <button type="submit" id="upload-button">Parse Book</button>
+        </form>
+
+        <div class="mode-row">
+          <span>View mode</span>
+          <label><input type="radio" name="mode" value="raw" checked> Raw</label>
+          <label><input type="radio" name="mode" value="light"> Light cleanup</label>
+        </div>
+
+        <div class="actions" id="download-actions" hidden>
+          <a id="download-md" class="button ghost" href="#">Download Markdown</a>
+          <a id="download-txt" class="button ghost" href="#">Download TXT</a>
+          <a id="download-json" class="button ghost" href="#">Download JSON</a>
+        </div>
+
+        <p id="status" class="status">Choose an EPUB to begin.</p>
+      </section>
+
+      <section class="grid">
+        <aside class="card sidebar">
+          <div class="book-meta">
+            <h2>Book</h2>
+            <p id="book-title" class="book-title">No book loaded</p>
+            <p id="book-author" class="muted"></p>
+            <p id="book-stats" class="muted"></p>
+          </div>
+          <div>
+            <h2>Chapters</h2>
+            <ol id="chapter-list" class="chapter-list"></ol>
+          </div>
+        </aside>
+
+        <section class="card viewer">
+          <div class="viewer-head">
+            <div>
+              <p class="eyebrow">Preview</p>
+              <h2 id="chapter-title">Nothing selected</h2>
+            </div>
+            <p id="chapter-meta" class="muted"></p>
+          </div>
+          <article id="chapter-content" class="chapter-content">
+            Upload a book to preview extracted chapters here.
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
